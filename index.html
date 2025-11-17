@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Password Strength Checker - Test & Generate Secure Passwords</title>
+    <meta name="description" content="Free password strength checker tool. Test your password security, generate strong passwords, and get instant feedback with strength percentage ratings." />
+    <meta name="author" content="Password Strength Checker" />
+    
+    <meta property="og:title" content="Password Strength Checker - Test & Generate Secure Passwords" />
+    <meta property="og:description" content="Free password strength checker tool. Test your password security, generate strong passwords, and get instant feedback." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+    
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@SecurePass" />
+    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <div class="logo-icon">🛡️</div>
+                <span class="logo-text">SecurePass</span>
+            </div>
+            <nav>
+                <a href="#home">Home</a>
+                <a href="#features">Features</a>
+                <a href="#checker">Password Checker</a>
+                <a href="#about">About</a>
+            </nav>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                <svg id="sunIcon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                </svg>
+                <svg id="moonIcon" class="hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-icon">🛡️</div>
+            <h1>Create <span class="gradient-text">Unbreakable</span> Passwords</h1>
+            <p>Test your password strength instantly with our advanced security checker. Generate secure passwords and protect your digital life with confidence.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="scrollToChecker()">
+                    Try Password Checker →
+                </button>
+                <button class="btn btn-outline" onclick="scrollToChecker()">Learn More</button>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-value">100%</div>
+                    <div class="stat-label">Private & Secure</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">Instant</div>
+                    <div class="stat-label">Real-time Analysis</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">Free</div>
+                    <div class="stat-label">Always Free</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Powerful Features for <span class="gradient-text">Password Security</span></h2>
+                <p>Everything you need to create and validate strong, secure passwords</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Advanced Security Analysis</h3>
+                    <p>Our algorithm checks against common patterns, dictionary words, and brute-force vulnerabilities.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Instant Feedback</h3>
+                    <p>Get real-time strength analysis as you type with visual percentage indicators and color coding.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>100% Private</h3>
+                    <p>All password checks happen locally in your browser. We never store or transmit your passwords.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👁️</div>
+                    <h3>Show/Hide Toggle</h3>
+                    <p>Easily toggle password visibility while testing to ensure you have typed it correctly.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✨</div>
+                    <h3>Smart Generator</h3>
+                    <p>Generate ultra-secure passwords with one click, including uppercase, numbers, and special characters.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✓</div>
+                    <h3>Criteria Checklist</h3>
+                    <p>Visual checklist shows exactly which security requirements your password meets or is missing.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="checker" class="checker">
+        <div class="container">
+            <div class="checker-card">
+                <div class="checker-header">
+                    <div class="checker-icon">✨</div>
+                    <h2>Password Strength Checker</h2>
+                    <p>Create and test secure passwords with instant feedback</p>
+                </div>
+
+                <div class="input-group">
+                    <input 
+                        type="password" 
+                        id="passwordInput" 
+                        class="password-input" 
+                        placeholder="Enter your password"
+                        autocomplete="off"
+                    />
+                    <button class="toggle-password" id="togglePassword" aria-label="Toggle password visibility">
+                        <svg id="eyeIcon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            <path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                        </svg>
+                        <svg id="eyeOffIcon" class="hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path d="M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <button class="btn btn-primary" id="generateBtn" style="width: 100%; margin-top: 1rem;">
+                    ✨ Generate Strong Password
+                </button>
+
+                <div id="strengthDisplay" class="strength-display hidden">
+                    <div class="strength-header">
+                        <span class="strength-label">Password Strength</span>
+                        <span class="strength-level" id="strengthLevel">Bad</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="strength-percentage">
+                        <span class="percentage-value" id="percentageValue">0%</span>
+                        <span class="percentage-label">Strong</span>
+                    </div>
+
+                    <div class="criteria-list">
+                        <h3>Security Requirements</h3>
+                        <div id="criteriaList"></div>
+                    </div>
+
+                    <div class="tip-box">
+                        <p><strong>Pro tip:</strong> Use a unique password for each account and consider using a password manager to keep track of them securely.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose <span class="gradient-text">SecurePass?</span></h2>
+                <p>Built by security experts, trusted by millions</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class="about-icon">💻</div>
+                    <h3>Client-Side Processing</h3>
+                    <p>Your passwords never leave your device. All analysis happens locally in your browser for maximum privacy.</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">👥</div>
+                    <h3>Trusted by Millions</h3>
+                    <p>Join millions of users who trust our password strength checker to secure their digital lives.</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">🏆</div>
+                    <h3>Industry Standard</h3>
+                    <p>Our algorithms follow industry best practices and security standards for password validation.</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">⚠️</div>
+                    <h3>No Data Collection</h3>
+                    <p>We don not collect, store, or transmit any password data. Your privacy is our top priority.</p>
+                </div>
+            </div>
+
+            <div class="security-notice">
+                <div class="security-notice-content">
+                    <div class="security-notice-icon">⚠️</div>
+                    <div>
+                        <h3>Security Best Practices</h3>
+                        <ul>
+                            <li>• Use a unique password for each account</li>
+                            <li>• Enable two-factor authentication whenever possible</li>
+                            <li>• Change passwords regularly, especially for sensitive accounts</li>
+                            <li>• Never share your passwords via email or messaging apps</li>
+                            <li>• Consider using a reputable password manager</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section footer-brand">
+                    <div class="logo">
+                        <div class="logo-icon">🛡️</div>
+                        <span class="logo-text">SecurePass</span>
+                    </div>
+                    <p style="color: var(--muted-foreground); font-size: 0.875rem;">Your trusted partner in password security. Create, test, and manage strong passwords with ease.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#checker">Password Checker</a></li>
+                        <li><a href="#about">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Security Tips</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Social</h3>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Twitter">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-twitter"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="LinkedIn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-linkedin"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="GitHub">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-github"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.67c2.84-.6 5.82-1.42 5.82-6.27a4.99 4.99 0 0 0-1.3-3.41 4.3 4.3 0 0 0 .15-3.32s-1.12-.35-3.5 1.34a12.18 12.18 0 0 0-6 0c-2.38-1.7-3.5-1.34-3.5-1.34a4.3 4.3 0 0 0 .15 3.32A4.99 4.99 0 0 0 5 11.05c0 4.85 2.98 5.67 5.82 6.27a3.37 3.37 0 0 0-.94 2.67V22"></path></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2025 SecurePass. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
